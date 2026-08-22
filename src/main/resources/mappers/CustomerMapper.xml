@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.CustomerMapper">
+
+	<insert id="insertCustomer"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer"
+		useGeneratedKeys="true" keyProperty="customerId">
+
+		INSERT INTO customer
+		(
+		user_id,
+		customer_code,
+		full_name,
+		email,
+		phone,
+		address,
+		status
+		)
+		VALUES
+		(
+		#{userId},
+		#{customerCode},
+		#{fullName},
+		#{email},
+		#{phone},
+		#{address},
+		'ACTIVE'
+		)
+
+	</insert>
+
+
+	<select id="findById"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+		SELECT
+		customer_id AS customerId,
+		user_id AS userId,
+		customer_code AS customerCode,
+		full_name AS fullName,
+		email,
+		phone,
+		address,
+		status
+		FROM customer
+		WHERE customer_id = #{customerId}
+		AND status
+		= 'ACTIVE'
+
+	</select>
+
+
+	<select id="findByUserId"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+		SELECT
+		customer_id AS customerId,
+		user_id AS userId,
+		customer_code AS customerCode,
+		full_name AS fullName,
+		email,
+		phone,
+		address,
+		status
+		FROM customer
+		WHERE user_id = #{userId}
+		AND status =
+		'ACTIVE'
+
+	</select>
+
+
+	<select id="findByEmail"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+		SELECT
+		customer_id AS customerId,
+		user_id AS userId,
+		customer_code AS customerCode,
+		full_name AS fullName,
+		email,
+		phone,
+		address,
+		status
+		FROM customer
+		WHERE email = #{email}
+		AND status = 'ACTIVE'
+
+	</select>
+
+
+	<select id="findByCustomerCode"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+		SELECT
+		customer_id AS customerId,
+		user_id AS userId,
+		customer_code AS customerCode,
+		full_name AS fullName,
+		email,
+		phone,
+		address,
+		status
+		FROM customer
+		WHERE customer_code = #{customerCode}
+		AND
+		status = 'ACTIVE'
+
+	</select>
+
+	<select id="findByUsername" parameterType="string"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+		SELECT
+		c.customer_id AS customerId,
+		c.user_id AS userId,
+		c.customer_code AS customerCode,
+		c.full_name AS fullName,
+		c.email,
+		c.phone,
+		c.address,
+		c.status
+		FROM customer c
+		INNER JOIN user_account u
+		ON
+		c.user_id = u.user_id
+		WHERE u.username = #{username}
+		AND u.enabled =
+		TRUE
+		AND c.status = 'ACTIVE'
+
+	</select>
+	<select id="findAll"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+		SELECT
+		customer_id AS customerId,
+		user_id AS userId,
+		customer_code AS customerCode,
+		full_name AS fullName,
+		email,
+		phone,
+		address,
+		status
+		FROM customer
+		WHERE status = 'ACTIVE'
+		ORDER BY customer_id DESC
+
+	</select>
+
+</mapper>

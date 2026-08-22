@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.ShipmentMapper">
+
+	<resultMap id="shipmentResultMap"
+		type="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		<id property="shipmentId" column="shipment_id" />
+
+		<result property="shipmentCode" column="shipment_code" />
+		<result property="source" column="source" />
+		<result property="destination" column="destination" />
+		<result property="weight" column="weight" />
+		<result property="quantity" column="quantity" />
+		<result property="shippingCost" column="shipping_cost" />
+		<result property="status" column="status" />
+		<result property="active" column="active" />
+		<result property="createdDate" column="created_date" />
+		<result property="updatedDate" column="updated_date" />
+
+		<association property="customer"
+			javaType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Customer">
+
+			<id property="customerId" column="customer_id" />
+			<result property="userId" column="customer_user_id" />
+			<result property="customerCode" column="customer_code" />
+			<result property="fullName" column="customer_full_name" />
+			<result property="email" column="customer_email" />
+			<result property="phone" column="customer_phone" />
+			<result property="address" column="customer_address" />
+			<result property="status" column="customer_status" />
+
+		</association>
+		<association property="vehicle"
+			javaType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Vehicle">
+
+			<id property="vehicleId" column="vehicle_id" />
+
+			<result property="vehicleCode" column="vehicle_code" />
+
+			<result property="registrationNumber"
+				column="registration_number" />
+
+			<result property="vehicleType" column="vehicle_type" />
+
+			<result property="capacity" column="vehicle_capacity" />
+
+			<result property="status" column="vehicle_status" />
+
+		</association>
+
+	</resultMap>
+
+	<!-- INSERT SHIPMENT -->
+
+	<insert id="insertShipment"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment"
+		useGeneratedKeys="true" keyProperty="shipmentId">
+
+		INSERT INTO shipment
+		(
+		shipment_code,
+		customer_id,
+		cargo_id,
+		warehouse_id,
+		vehicle_id,
+		driver_id,
+		source,
+		destination,
+		weight,
+		quantity,
+		shipping_cost,
+		status,
+		active
+		)
+		VALUES
+		(
+		#{shipmentCode},
+		#{customerId},
+		#{cargoId},
+		#{warehouseId},
+		#{vehicleId},
+		#{driverId},
+		#{source},
+		#{destination},
+		#{weight},
+		#{quantity},
+		#{shippingCost},
+		#{status},
+		#{active}
+		)
+
+	</insert>
+
+
+	<!-- FIND BY ID -->
+
+	<select id="findbyId" parameterType="int"
+		resultMap="shipmentResultMap">
+
+		SELECT
+		s.shipment_id,
+		s.shipment_code,
+		s.source,
+		s.destination,
+		s.weight,
+		s.quantity,
+		s.shipping_cost,
+		s.status,
+		s.active,
+		s.created_date,
+		s.updated_date,
+
+		c.customer_id,
+		c.user_id AS customer_user_id,
+		c.customer_code,
+		c.full_name AS customer_full_name,
+		c.email AS customer_email,
+		c.phone AS customer_phone,
+		c.address AS customer_address,
+		c.status AS customer_status
+
+		FROM shipment s
+
+		INNER JOIN customer c
+		ON s.customer_id = c.customer_id
+
+		WHERE s.shipment_id = #{shipmentId}
+		AND s.active = TRUE
+		AND c.status = 'ACTIVE'
+
+	</select>
+
+	<select id="findById" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		SELECT
+		shipment_id AS shipmentId,
+		shipment_code AS
+		shipmentCode,
+		customer_id AS customerId,
+		cargo_id AS cargoId,
+		warehouse_id AS warehouseId,
+		vehicle_id AS vehicleId,
+		driver_id AS
+		driverId,
+		source,
+		destination,
+		weight,
+		quantity,
+		shipping_cost AS
+		shippingCost,
+		status,
+		active,
+		created_date AS createdDate,
+		updated_date AS
+		updatedDate
+		FROM shipment
+		WHERE shipment_id = #{shipmentId}
+		AND active =
+		TRUE
+
+	</select>
+
+
+	<!-- FIND BY CODE -->
+
+	<select id="findByCode" parameterType="string"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		SELECT
+		shipment_id AS shipmentId,
+		shipment_code AS
+		shipmentCode,
+		customer_id AS customerId,
+		cargo_id AS cargoId,
+		warehouse_id AS warehouseId,
+		vehicle_id AS vehicleId,
+		driver_id AS
+		driverId,
+		source,
+		destination,
+		weight,
+		quantity,
+		shipping_cost AS
+		shippingCost,
+		status,
+		active,
+		created_date AS createdDate,
+		updated_date AS
+		updatedDate
+		FROM shipment
+		WHERE shipment_code = #{shipmentCode}
+		AND
+		active = TRUE
+
+	</select>
+
+
+	<!-- FIND ALL -->
+
+	<select id="findAll"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		SELECT
+		shipment_id AS shipmentId,
+		shipment_code AS
+		shipmentCode,
+		customer_id AS customerId,
+		cargo_id AS cargoId,
+		warehouse_id AS warehouseId,
+		vehicle_id AS vehicleId,
+		driver_id AS
+		driverId,
+		source,
+		destination,
+		weight,
+		quantity,
+		shipping_cost AS
+		shippingCost,
+		status,
+		active,
+		created_date AS createdDate,
+		updated_date AS
+		updatedDate
+		FROM shipment
+		WHERE active = TRUE
+		ORDER BY created_date DESC
+
+	</select>
+
+
+	<!-- CUSTOMER SHIPMENTS -->
+
+	<select id="findByCustomerId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		SELECT
+		shipment_id AS shipmentId,
+		shipment_code AS
+		shipmentCode,
+		customer_id AS customerId,
+		cargo_id AS cargoId,
+		warehouse_id AS warehouseId,
+		vehicle_id AS vehicleId,
+		driver_id AS
+		driverId,
+		source,
+		destination,
+		weight,
+		quantity,
+		shipping_cost AS
+		shippingCost,
+		status,
+		active,
+		created_date AS createdDate,
+		updated_date AS
+		updatedDate
+		FROM shipment
+		WHERE customer_id = #{customerId}
+		AND active =
+		TRUE
+		ORDER BY created_date DESC
+
+	</select>
+
+
+	<!-- DRIVER SHIPMENTS -->
+
+	<select id="findByDriverId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		SELECT
+		shipment_id AS shipmentId,
+		shipment_code AS
+		shipmentCode,
+		customer_id AS customerId,
+		cargo_id AS cargoId,
+		warehouse_id AS warehouseId,
+		vehicle_id AS vehicleId,
+		driver_id AS
+		driverId,
+		source,
+		destination,
+		weight,
+		quantity,
+		shipping_cost AS
+		shippingCost,
+		status,
+		active,
+		created_date AS createdDate,
+		updated_date AS
+		updatedDate
+		FROM shipment
+		WHERE driver_id = #{driverId}
+		AND active = TRUE
+		ORDER BY created_date DESC
+
+	</select>
+
+
+	<!-- UPDATE STATUS -->
+
+	<update id="updateStatus">
+
+		UPDATE shipment
+		SET status = #{status}
+		WHERE
+		shipment_id = #{shipmentId}
+		AND active = TRUE
+
+	</update>
+	<select id="findByCargoId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Shipment">
+
+		SELECT *
+		FROM shipment
+		WHERE cargo_id = #{cargoId}
+		AND active
+		= true
+		LIMIT 1
+
+	</select>
+
+</mapper>

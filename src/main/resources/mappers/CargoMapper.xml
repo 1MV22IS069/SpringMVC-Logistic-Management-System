@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.CargoMapper">
+
+
+	<insert id="insertCargo"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo"
+		useGeneratedKeys="true" keyProperty="cargoId">
+
+		INSERT INTO cargo
+		(
+		cargo_code,
+		customer_id,
+		description,
+		cargo_type,
+		weight,
+		quantity,
+		source,
+		destination,
+		status,
+		active
+		)
+		VALUES
+		(
+		#{cargoCode},
+		#{customerId},
+		#{description},
+		#{cargoType},
+		#{weight},
+		#{quantity},
+		#{source},
+		#{destination},
+		#{status},
+		#{active}
+		)
+
+	</insert>
+
+
+	<select id="findByCustomerId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo">
+
+		SELECT
+		cargo_id AS cargoId,
+		cargo_code AS cargoCode,
+		customer_id AS customerId,
+		description,
+		cargo_type AS cargoType,
+		weight,
+		quantity,
+		source,
+		destination,
+		status,
+		active,
+		created_at AS createdAt
+		FROM
+		cargo
+		WHERE customer_id = #{customerId}
+		AND active = TRUE
+		ORDER BY
+		created_at DESC
+
+	</select>
+
+
+	<select id="findById" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo">
+
+		SELECT
+		cargo_id AS cargoId,
+		cargo_code AS cargoCode,
+		customer_id AS customerId,
+		description,
+		cargo_type AS cargoType,
+		weight,
+		quantity,
+		source,
+		destination,
+		status,
+		active,
+		created_at AS createdAt
+		FROM
+		cargo
+		WHERE cargo_id = #{cargoId}
+		AND active = TRUE
+
+	</select>
+
+
+	<select id="findByCargoCode" parameterType="string"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo">
+
+		SELECT
+		cargo_id AS cargoId,
+		cargo_code AS cargoCode,
+		customer_id AS customerId,
+		description,
+		cargo_type AS cargoType,
+		weight,
+		quantity,
+		source,
+		destination,
+		status,
+		active,
+		created_at AS createdAt
+		FROM
+		cargo
+		WHERE cargo_code = #{cargoCode}
+		AND active = TRUE
+
+	</select>
+
+
+	<update id="updateCargo"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo">
+
+		UPDATE cargo
+		SET
+		description = #{description},
+		cargo_type =
+		#{cargoType},
+		weight = #{weight},
+		quantity = #{quantity},
+		source =
+		#{source},
+		destination = #{destination}
+		WHERE cargo_id = #{cargoId}
+		AND
+		active = TRUE
+
+	</update>
+
+
+	<update id="softDeleteCargo" parameterType="int">
+
+		UPDATE cargo
+		SET
+		active = FALSE,
+		status = 'CANCELLED'
+		WHERE cargo_id = #{cargoId}
+		AND
+		active = TRUE
+
+	</update>
+	<update id="updateCargoStatus"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo">
+
+		UPDATE cargo
+		SET status = #{status}
+		WHERE cargo_id =
+		#{cargoId}
+		AND active = TRUE
+
+	</update>
+	<select id="findAll"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Cargo">
+
+		SELECT
+		cargo_id AS cargoId,
+		cargo_code AS cargoCode,
+		customer_id AS customerId,
+		description,
+		cargo_type AS cargoType,
+		weight,
+		quantity,
+		source,
+		destination,
+		status,
+		active,
+		created_at AS createdAt
+		FROM
+		cargo
+		WHERE active = TRUE
+		ORDER BY created_at DESC
+
+	</select>
+	<update id="updateStatus">
+		UPDATE cargo
+		SET status = #{status}
+		WHERE cargo_id = #{cargoId}
+	</update>
+
+</mapper>

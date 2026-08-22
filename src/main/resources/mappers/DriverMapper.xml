@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.DriverMapper">
+
+	<resultMap id="driverResultMap"
+		type="com.crimsonlogic.logisticmanagementusingspringmvc.model.Driver">
+
+		<id property="driverId" column="driver_id" />
+
+		<result property="driverCode" column="driver_code" />
+
+		<result property="driverName" column="driver_name" />
+
+		<result property="phone" column="phone" />
+
+		<result property="licenseNumber" column="license_number" />
+		<result property="licenseIssueDate" column="license_issue_date" />
+
+		<result property="licenseExpiryDate"
+			column="license_expiry_date" />
+
+		<result property="status" column="status" />
+
+		<result property="active" column="active" />
+
+	</resultMap>
+
+	<insert id="insertDriver"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Driver"
+		useGeneratedKeys="true" keyProperty="driverId">
+
+		INSERT INTO driver (
+		driver_code,
+		user_id,
+		driver_name,
+		phone,
+		license_number,
+		license_issue_date,
+		license_expiry_date,
+		status,
+		active
+		)
+		VALUES (
+		#{driverCode},
+		#{userId},
+		#{driverName},
+		#{phone},
+		#{licenseNumber},
+		#{licenseIssueDate},
+		#{licenseExpiryDate},
+		#{status},
+		#{active}
+		)
+
+	</insert>
+
+
+	<select id="findAll" resultMap="driverResultMap">
+
+    SELECT
+        driver_id,
+        driver_code,
+        driver_name,
+        phone,
+        license_number,
+        license_issue_date,
+        license_expiry_date,
+        status,
+        active,
+        created_date,
+        updated_date
+    FROM driver
+    ORDER BY driver_id
+
+</select>
+
+	<select id="findAllActive" resultMap="driverResultMap">
+
+    SELECT
+        driver_id,
+        driver_code,
+        driver_name,
+        phone,
+        license_number,
+        license_issue_date,
+        license_expiry_date,
+        status,
+        active,
+        created_date,
+        updated_date
+    FROM driver
+    WHERE active = TRUE
+    ORDER BY driver_id
+
+</select>
+
+
+	<select id="findById"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Driver">
+
+		SELECT
+		driver_id AS driverId,
+		driver_code AS driverCode,
+		user_id AS userId,
+		driver_name AS driverName,
+		phone,
+		license_number AS
+		licenseNumber,
+		license_issue_date AS licenseIssueDate,
+		license_expiry_date AS licenseExpiryDate,
+		status,
+		active
+		FROM driver
+		WHERE driver_id = #{driverId}
+
+	</select>
+
+	<select id="findByCode" resultMap="driverResultMap">
+
+    SELECT
+        driver_id,
+        driver_code,
+        driver_name,
+        phone,
+        license_number,
+        license_issue_date,
+        license_expiry_date,
+        status,
+        active
+    FROM driver
+    WHERE driver_code = #{driverCode}
+
+</select>
+
+
+	<select id="findByLicenseNumber" resultMap="driverResultMap">
+
+    SELECT
+        driver_id,
+        driver_code,
+        driver_name,
+        phone,
+        license_number,
+        license_issue_date,
+        license_expiry_date,
+        status,
+        active
+    FROM driver
+    WHERE license_number = #{licenseNumber}
+
+</select>
+
+
+	<update id="update"
+        parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Driver">
+
+    UPDATE driver
+    SET
+        driver_name = #{driverName},
+        phone = #{phone},
+        license_number = #{licenseNumber},
+        license_issue_date = #{licenseIssueDate},
+        license_expiry_date = #{licenseExpiryDate}
+    WHERE driver_id = #{driverId}
+
+</update>
+
+
+	<update id="deactivate">
+
+		UPDATE driver
+
+		SET
+		active = FALSE,
+		status = 'INACTIVE'
+
+		WHERE driver_id = #{driverId}
+
+	</update>
+	<select id="findByUserId" resultMap="driverResultMap">
+
+		SELECT
+		driver_id,
+		driver_code,
+		user_id,
+		driver_name,
+		phone,
+		license_number,
+		license_issue_date,
+        license_expiry_date,
+		status,
+		active
+		FROM driver
+		WHERE user_id = #{userId}
+
+	</select>
+	<select id="findByUsername" parameterType="string"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Driver">
+
+		SELECT
+		d.driver_id AS driverId,
+		d.user_id AS userId,
+		d.driver_code AS driverCode,
+		d.driver_name AS driverName,
+		d.phone,
+		d.license_number AS licenseNumber,
+        d.license_issue_date AS licenseIssueDate,
+        d.license_expiry_date AS licenseExpiryDate,
+		d.status,
+		d.active
+
+		FROM driver d
+
+		INNER
+		JOIN user_account u
+		ON d.user_id = u.user_id
+
+		WHERE u.username =
+		#{username}
+
+		AND u.enabled = TRUE
+
+		AND d.active = TRUE
+
+	</select>
+	<select id="findAvailableDrivers"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Driver">
+
+		SELECT
+		d.driver_id AS driverId,
+		d.driver_code AS driverCode,
+		d.user_id AS userId,
+		d.driver_name AS driverName,
+		d.phone,
+		d.license_number AS licenseNumber,
+        d.license_issue_date AS licenseIssueDate,
+        d.license_expiry_date AS licenseExpiryDate,
+		d.status,
+		d.active,
+		d.created_date AS
+		createdDate,
+		d.updated_date AS updatedDate
+
+		FROM driver d
+
+		WHERE d.active =
+		TRUE
+		AND d.status IN ('ACTIVE', 'AVAILABLE')
+
+		AND NOT EXISTS
+		(
+		SELECT 1
+		FROM vehicle v
+		WHERE v.driver_id = d.driver_id
+		AND v.active = TRUE
+		)
+
+		ORDER BY d.created_date DESC
+
+	</select>
+	<select id="findVehicleByDriverId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Vehicle">
+
+		SELECT
+
+		vehicle_id AS vehicleId,
+		vehicle_code AS vehicleCode,
+		registration_number AS registrationNumber,
+		vehicle_type AS vehicleType,
+		capacity,
+		status,
+		active,
+		created_date AS createdDate,
+		driver_id AS
+		driverId
+
+		FROM vehicle
+
+		WHERE driver_id = #{driverId}
+		AND active = TRUE
+
+	</select>
+	<update id="updateStatus">
+		UPDATE driver
+		SET status = #{status}
+		WHERE driver_id =
+		#{driverId}
+	</update>
+
+</mapper>

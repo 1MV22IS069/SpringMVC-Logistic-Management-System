@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.UserAccountMapper">
+
+	<select id="findByUsername" parameterType="string"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.UserAccount">
+
+		SELECT
+		user_id AS userId,
+		username,
+		password,
+		role,
+		enabled
+		FROM
+		user_account
+		WHERE username = #{username}
+		AND enabled = TRUE
+
+	</select>
+
+	<insert id="insertUserAccount"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.UserAccount"
+		useGeneratedKeys="true" keyProperty="userId">
+
+		INSERT INTO user_account
+		(
+		username,
+		password,
+		role,
+		enabled
+		)
+		VALUES
+		(
+		#{username},
+		#{password},
+		#{role},
+		#{enabled}
+		)
+
+	</insert>
+
+</mapper>

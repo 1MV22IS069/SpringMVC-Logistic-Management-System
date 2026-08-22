@@ -1,0 +1,145 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:security="http://www.springframework.org/schema/security"
+
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+
+           http://www.springframework.org/schema/context
+           https://www.springframework.org/schema/context/spring-context.xsd
+
+           http://www.springframework.org/schema/mvc
+           https://www.springframework.org/schema/mvc/spring-mvc.xsd
+
+			http://www.springframework.org/schema/security 
+			https://www.springframework.org/schema/security/spring-security.xsd">
+
+
+	<!-- Add support for component scanning (it scans all controllers) which 
+		are defined using @Controller annotation -->
+	<context:component-scan
+		base-package="com.crimsonlogic.logisticmanagementusingspringmvc" />
+	<!-- Add support for conversion, formatting and validation support -->
+
+	<mvc:annotation-driven />
+
+	<!--<bean class="org.springframework.context.support.PropertySourcesPlaceholderConfigurer"> 
+		<property name="locations"> <list> <value>classpath:database.properties</value> 
+		</list> </property> </bean> -->
+	<!-- Define Spring MVC view resolver -->
+	<bean
+		class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="prefix" value="/WEB-INF/views/" />
+		<property name="suffix" value=".jsp" />
+	</bean>
+
+	<bean id="dataSource"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+
+		<property name="driverClassName"
+			value="com.mysql.cj.jdbc.Driver" />
+
+		<property name="url"
+			value="jdbc:mysql://localhost:3306/logisticmanagementusingspringmvc" />
+
+		<property name="username" value="root" />
+
+		<property name="password" value="alliswell" />
+
+	</bean>
+	<!-- Transaction Manager -->
+	<bean id="transactionManager"
+		class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+
+		<property name="dataSource" ref="dataSource" />
+
+	</bean>
+
+	<bean id="sqlSessionFactory"
+		class="org.mybatis.spring.SqlSessionFactoryBean">
+		<property name="dataSource" ref="dataSource" />
+		<property name="mapperLocations"
+			value="classpath:mappers/*.xml" />
+	</bean>
+	<!-- 3. Scan for Mapper Interfaces -->
+	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+		<property name="basePackage"
+			value="com.crimsonlogic.logisticmanagementusingspringmvc.dao" />
+		<property name="sqlSessionFactory" ref="sqlSessionFactory" />
+	</bean>
+
+	<security:http use-expressions="true">
+
+		<security:csrf disabled="true" />
+
+		<security:access-denied-handler
+			ref="customAccessDeniedHandler" />
+
+		<!-- Public home page -->
+		<security:intercept-url pattern="/"
+			access="permitAll" />
+
+		<!-- Login -->
+		<security:intercept-url pattern="/login"
+			access="permitAll" />
+
+		<!-- Registration -->
+		<security:intercept-url pattern="/register"
+			access="permitAll" />
+
+		<!-- Login processing -->
+		<security:intercept-url
+			pattern="/perform-login" access="permitAll" />
+
+		<security:intercept-url
+			pattern="/access-denied" access="permitAll" />
+
+		<!-- Customer -->
+		<security:intercept-url pattern="/customer/**"
+			access="hasRole('CUSTOMER')" />
+
+		<!-- Driver -->
+		<security:intercept-url pattern="/driver/**"
+			access="hasRole('DRIVER')" />
+
+		<!-- Admin -->
+		<security:intercept-url pattern="/admin/**"
+			access="hasRole('ADMIN')" />
+
+		<security:form-login login-page="/login"
+			login-processing-url="/perform-login"
+			authentication-success-handler-ref="customAuthenticationSuccessHandler"
+			authentication-failure-url="/login?error=true" />
+
+		<security:logout logout-url="/logout"
+			logout-success-url="/login?logout=true" />
+
+	</security:http>
+
+
+	<!-- Password Encoder -->
+
+	<bean id="passwordEncoder"
+		class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
+
+
+	<!-- UserDetailsService -->
+
+	<security:authentication-manager>
+
+		<security:authentication-provider
+			user-service-ref="customUserDetailsService">
+
+			<security:password-encoder
+				ref="passwordEncoder" />
+
+		</security:authentication-provider>
+
+	</security:authentication-manager>
+
+
+
+</beans>

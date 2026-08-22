@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.InvoiceMapper">
+
+	<!-- INSERT INVOICE -->
+
+	<insert id="insertInvoice"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Invoice"
+		useGeneratedKeys="true" keyProperty="invoiceId">
+
+		INSERT INTO invoice
+		(
+		invoice_number,
+		shipment_id,
+		customer_id,
+		amount,
+		active
+		)
+		VALUES
+		(
+		#{invoiceNumber},
+		#{shipmentId},
+		#{customerId},
+		#{amount},
+		#{active}
+		)
+
+	</insert>
+
+
+	<!-- FIND BY ID -->
+
+	<select id="findById" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Invoice">
+
+		SELECT
+		invoice_id AS invoiceId,
+		invoice_number AS invoiceNumber,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		invoice_date AS invoiceDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM invoice
+
+		WHERE invoice_id = #{invoiceId}
+		AND active = TRUE
+
+	</select>
+
+
+	<!-- FIND BY SHIPMENT -->
+
+	<select id="findByShipmentId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Invoice">
+
+		SELECT
+		invoice_id AS invoiceId,
+		invoice_number AS invoiceNumber,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		invoice_date AS invoiceDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM invoice
+
+		WHERE shipment_id = #{shipmentId}
+		AND active = TRUE
+
+	</select>
+
+
+	<!-- CUSTOMER INVOICES -->
+
+	<select id="findByCustomerId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Invoice">
+
+		SELECT
+		invoice_id AS invoiceId,
+		invoice_number AS invoiceNumber,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		invoice_date AS invoiceDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM invoice
+
+		WHERE customer_id = #{customerId}
+		AND active = TRUE
+
+		ORDER BY invoice_date DESC
+
+	</select>
+
+
+	<!-- ALL INVOICES -->
+
+	<select id="findAll"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Invoice">
+
+		SELECT
+		invoice_id AS invoiceId,
+		invoice_number AS invoiceNumber,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		invoice_date AS invoiceDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM invoice
+
+		WHERE active = TRUE
+
+		ORDER BY invoice_date DESC
+
+	</select>
+
+</mapper>

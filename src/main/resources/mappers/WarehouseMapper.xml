@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.WarehouseMapper">
+
+	<insert id="insertWarehouse"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Warehouse"
+		useGeneratedKeys="true" keyProperty="warehouseId">
+
+		INSERT INTO warehouse
+		(
+		warehouse_code,
+		cargo_id,
+		storage_location,
+		status,
+		active
+		)
+		VALUES
+		(
+		#{warehouseCode},
+		#{cargoId},
+		#{storageLocation},
+		#{status},
+		#{active}
+		)
+
+	</insert>
+
+
+	<select id="findById" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Warehouse">
+
+		SELECT
+		warehouse_id AS warehouseId,
+		warehouse_code AS
+		warehouseCode,
+		cargo_id AS cargoId,
+		arrival_date AS arrivalDate,
+		storage_location AS storageLocation,
+		status,
+		active
+		FROM warehouse
+		WHERE
+		warehouse_id = #{warehouseId}
+		AND active = TRUE
+
+	</select>
+
+
+	<select id="findByCargoId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Warehouse">
+
+		SELECT
+		warehouse_id AS warehouseId,
+		warehouse_code AS
+		warehouseCode,
+		cargo_id AS cargoId,
+		arrival_date AS arrivalDate,
+		storage_location AS storageLocation,
+		status,
+		active
+		FROM warehouse
+		WHERE
+		cargo_id = #{cargoId}
+		AND active = TRUE
+
+	</select>
+
+
+	<select id="findAll"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Warehouse">
+
+		SELECT
+		warehouse_id AS warehouseId,
+		warehouse_code AS
+		warehouseCode,
+		cargo_id AS cargoId,
+		arrival_date AS arrivalDate,
+		storage_location AS storageLocation,
+		status,
+		active
+		FROM warehouse
+		WHERE
+		active = TRUE
+		ORDER BY arrival_date DESC
+
+	</select>
+
+
+	<update id="updateWarehouse"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Warehouse">
+
+		UPDATE warehouse
+		SET
+		storage_location =
+		#{storageLocation},
+		status = #{status}
+		WHERE warehouse_id =
+		#{warehouseId}
+		AND active = TRUE
+
+	</update>
+
+
+	<update id="softDeleteWarehouse" parameterType="int">
+
+		UPDATE warehouse
+		SET active = FALSE
+		WHERE warehouse_id = #{warehouseId}
+		AND active = TRUE
+
+	</update>
+
+	<select id="findAllActive"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Warehouse">
+
+		SELECT *
+		FROM warehouse
+		WHERE active = 1
+
+	</select>
+	<update id="updateStatus">
+		UPDATE warehouse
+		SET status = #{status}
+		WHERE warehouse_id = #{warehouseId}
+	</update>
+
+</mapper>

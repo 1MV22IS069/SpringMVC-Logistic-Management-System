@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="com.crimsonlogic.logisticmanagementusingspringmvc.dao.PaymentMapper">
+
+
+	<!-- INSERT PAYMENT -->
+
+	<insert id="insertPayment"
+		parameterType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Payment"
+		useGeneratedKeys="true" keyProperty="paymentId">
+
+		INSERT INTO payment
+		(
+		payment_code,
+		shipment_id,
+		customer_id,
+		amount,
+		status,
+		active
+		)
+		VALUES
+		(
+		#{paymentCode},
+		#{shipmentId},
+		#{customerId},
+		#{amount},
+		#{status.name},
+		#{active}
+		)
+
+	</insert>
+
+
+	<!-- FIND BY ID -->
+
+	<select id="findById" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Payment">
+
+		SELECT
+		payment_id AS paymentId,
+		payment_code AS paymentCode,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		payment_method AS paymentMethod,
+		status,
+		transaction_reference AS transactionReference,
+		payment_date AS paymentDate,
+		verified_date AS verifiedDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM payment
+
+		WHERE payment_id = #{paymentId}
+		AND active = TRUE
+
+	</select>
+
+
+	<!-- FIND BY CODE -->
+
+	<select id="findByCode" parameterType="string"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Payment">
+
+		SELECT
+		payment_id AS paymentId,
+		payment_code AS paymentCode,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		payment_method AS paymentMethod,
+		status,
+		transaction_reference AS transactionReference,
+		payment_date AS paymentDate,
+		verified_date AS verifiedDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM payment
+
+		WHERE payment_code = #{paymentCode}
+		AND active = TRUE
+
+	</select>
+
+
+	<!-- FIND BY SHIPMENT -->
+
+	<select id="findByShipmentId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Payment">
+
+		SELECT
+		payment_id AS paymentId,
+		payment_code AS paymentCode,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		payment_method AS paymentMethod,
+		status,
+		transaction_reference AS transactionReference,
+		payment_date AS paymentDate,
+		verified_date AS verifiedDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM payment
+
+		WHERE shipment_id = #{shipmentId}
+		AND active = TRUE
+
+	</select>
+
+
+	<!-- CUSTOMER PAYMENTS -->
+
+	<select id="findByCustomerId" parameterType="int"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Payment">
+
+		SELECT
+		payment_id AS paymentId,
+		payment_code AS paymentCode,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		payment_method AS paymentMethod,
+		status,
+		transaction_reference AS transactionReference,
+		payment_date AS paymentDate,
+		verified_date AS verifiedDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM payment
+
+		WHERE customer_id = #{customerId}
+		AND active = TRUE
+
+		ORDER BY created_date DESC
+
+	</select>
+
+
+	<!-- ALL PAYMENTS -->
+
+	<select id="findAll"
+		resultType="com.crimsonlogic.logisticmanagementusingspringmvc.model.Payment">
+
+		SELECT
+		payment_id AS paymentId,
+		payment_code AS paymentCode,
+		shipment_id AS shipmentId,
+		customer_id AS customerId,
+		amount,
+		payment_method AS paymentMethod,
+		status,
+		transaction_reference AS transactionReference,
+		payment_date AS paymentDate,
+		verified_date AS verifiedDate,
+		active,
+		created_date AS createdDate,
+		updated_date AS updatedDate
+
+		FROM payment
+
+		WHERE active = TRUE
+
+		ORDER BY created_date DESC
+
+	</select>
+
+
+	<!-- UPDATE STATUS -->
+
+	<update id="updatePaymentStatus">
+
+		UPDATE payment
+
+		SET status = #{status}
+
+		WHERE payment_id = #{paymentId}
+		AND active = TRUE
+
+	</update>
+
+
+	<!-- CUSTOMER PAYS -->
+
+	<update id="markPaymentAsPaid">
+
+		UPDATE payment
+
+		SET
+		status = 'PAID',
+		payment_method = #{paymentMethod},
+		transaction_reference = #{transactionReference},
+		payment_date = CURRENT_TIMESTAMP
+
+		WHERE payment_id = #{paymentId}
+		AND active = TRUE
+
+	</update>
+
+
+	<!-- ADMIN VERIFIES PAYMENT -->
+
+	<update id="verifyPayment">
+
+		UPDATE payment
+
+		SET
+		status = 'VERIFIED',
+		verified_date = CURRENT_TIMESTAMP
+
+		WHERE payment_id = #{paymentId}
+		AND active = TRUE
+
+	</update>
+
+
+</mapper>
